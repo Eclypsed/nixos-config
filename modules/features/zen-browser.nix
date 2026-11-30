@@ -102,7 +102,25 @@
             settings = {
               # Auto-enable extensions
               "extensions.autoDisableScopes" = 0;
+              # Make the window background (sidebar and the border around the page) transparent so
+              # niri can blur behind it. Page content stays opaque since
+              # browser.tabs.allow_transparent_browser is left off.
+              "zen.widget.linux.transparency" = true;
+              # Unfocused windows otherwise get an opaque InactiveCaption background over the blur
+              "zen.view.grey-out-inactive-windows" = false;
             };
+            # Zen's default dark background (#131313) at niri's 0.85 terminal opacity, instead of
+            # the 0.4 black it uses when transparency is on. Zen sets these inline on the
+            # background elements from the workspace theme, so this overrides any theme picked in
+            # the browser.
+            userChrome = ''
+              .zen-browser-generic-background {
+                --zen-main-browser-background: rgb(19 19 19 / 0.85) !important;
+                --zen-main-browser-background-old: rgb(19 19 19 / 0.85) !important;
+                --zen-main-browser-background-toolbar: rgb(19 19 19 / 0.85) !important;
+                --zen-main-browser-background-toolbar-old: rgb(19 19 19 / 0.85) !important;
+              }
+            '';
             extensions = {
               force = true;
               settings = {

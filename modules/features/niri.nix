@@ -534,6 +534,15 @@
               background-effect.blur = true;
             }
             {
+              # No opacity here, that would fade the page too. Zen makes only its sidebar and
+              # border transparent (see zen-browser.nix), and the blur shows through there.
+              matches = [ { app-id = "^zen-twilight$"; } ];
+              background-effect.blur = true;
+              # Zen draws its own decorations, so niri would otherwise paint the focus ring as a
+              # solid rectangle behind the window and tint the transparent areas.
+              draw-border-with-background = false;
+            }
+            {
               matches = [ { app-id = "dev.noctalia.Noctalia"; } ];
               open-floating = true;
               default-column-width = {
