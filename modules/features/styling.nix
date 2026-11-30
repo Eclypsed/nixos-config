@@ -17,6 +17,23 @@
         };
       };
 
+      # TODO: Icon styling gaps
+      # - Qt apps don't get Colloid since qt is disabled (see the commented out qt config below)
+      # - Colloid follows the color scheme (FollowsColorScheme=true), but only apps that recolor
+      #   icons from a palette like luciole do. Other GTK apps show stock blue Colloid instead of
+      #   the noctalia palette. The catppuccin scheme variant would be a closer static match:
+      #   pkgs.colloid-icon-theme.override { schemeVariants = [ "catppuccin" ]; }
+      gtk = {
+        enable = true;
+        colorScheme = "dark";
+        iconTheme = {
+          name = "Colloid-Dark";
+          package = pkgs.colloid-icon-theme;
+        };
+        # Nothing uses GTK 2, and an unmanaged ~/.gtkrc-2.0 and its backup already exist
+        gtk2.enable = false;
+      };
+
       #   gtk = {
       #     enable = true;
       #     colorScheme = "dark";

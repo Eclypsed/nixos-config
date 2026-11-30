@@ -10,6 +10,7 @@
       imports = [
         inputs.noctalia.nixosModules.default
         inputs.noctalia-greeter.nixosModules.default
+        inputs.luciole.nixosModules.default
       ];
 
       programs.noctalia = {
@@ -33,6 +34,9 @@
       home-manager.sharedModules = [
         self.modules.homeManager.noctalia
       ];
+
+      programs.luciole.enable = true;
+      services.gvfs.enable = true;
     };
 
   flake.modules.homeManager.noctalia =
@@ -44,6 +48,7 @@
     {
       imports = [
         inputs.noctalia.homeModules.default
+        inputs.luciole.homeModules.default
       ];
 
       home.packages = with pkgs; [
@@ -64,6 +69,12 @@
             source = "community";
             builtin = "Catppuccin";
             community_palette = "Catppuccin Lavender";
+            templates = {
+              enable_builtin_templates = true;
+              builtin_ids = [
+                "luciole"
+              ];
+            };
           };
           location = {
             auto_locate = false;
@@ -152,6 +163,38 @@
             enabled = [ "davemhammer/tailscale" ];
             auto_update = "none";
           };
+        };
+      };
+
+      programs.luciole = {
+        enable = true;
+        settings = {
+          browser = {
+            view_mode = "list";
+            single_window = true;
+            remember_folder_views = true;
+          };
+        };
+      };
+
+      xdg.portal = {
+        enable = true;
+        extraPortals = [
+          inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+          pkgs.xdg-desktop-portal-gtk
+        ];
+        config = {
+          common = {
+            default = [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = [
+              "luciole"
+              "gtk"
+            ];
+          };
+          gnome."org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
         };
       };
     };

@@ -38,6 +38,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole.url = "github:noctalia-dev/luciole";
+
     niri-unstable = {
       url = "github:niri-wm/niri";
       flake = false;

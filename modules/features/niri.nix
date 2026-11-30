@@ -51,16 +51,13 @@
       foot = lib.getExe' config.programs.foot.package "foot";
       vicinae = lib.getExe' config.programs.vicinae.package "vicinae";
       yazi = lib.getExe' config.programs.yazi.package "yazi";
+      luciole = lib.getExe' config.programs.luciole.package "luciole";
       noctalia = lib.getExe' config.programs.noctalia.package "noctalia";
       playerctl = lib.getExe' pkgs.playerctl "playerctl";
       wpctl = lib.getExe' pkgs.wireplumber "wpctl";
       brightnessctl = lib.getExe' pkgs.brightnessctl "brightnessctl";
     in
     {
-      home.packages = with pkgs; [
-        nautilus
-      ];
-
       xdg.portal = {
         enable = true;
         xdgOpenUsePortal = true;
@@ -166,11 +163,17 @@
             "Mod+E" = {
               action.spawn = [
                 foot
+                "--app-id=yazi"
                 "-e"
                 yazi
               ];
               repeat = false;
               hotkey-overlay.title = "File Explorer";
+            };
+            "Mod+Shift+E" = {
+              action.spawn = luciole;
+              repeat = false;
+              hotkey-overlay.title = "File Manager";
             };
             "Mod+Escape" = {
               action.spawn = [
@@ -520,11 +523,11 @@
               matches = [
                 # Regular terminal
                 { app-id = "foot"; }
-                # Terminal apps launched from .desktop files
-                {
-                  title = "foot";
-                  app-id = "\\.desktop$";
-                }
+                # Yazi launched from the file explorer bind
+                { app-id = "^yazi$"; }
+                # Terminal apps launched from .desktop files. Don't match on title, TUIs like yazi
+                # retitle the window after it opens, which unmatches the rule and drops the opacity.
+                { app-id = "\\.desktop$"; }
               ];
               opacity = 0.85;
               default-column-width.proportion = 0.4;
@@ -538,6 +541,21 @@
               };
               default-window-height = {
                 fixed = 920;
+              };
+            }
+            {
+              # open-floating is only checked when the window opens, before yazi has set its title,
+              # so yazi has to be matched by app-id
+              matches = [
+                { app-id = "^yazi(\\.desktop)?$"; }
+                { app-id = "dev.noctalia.luciole"; }
+              ];
+              open-floating = true;
+              default-column-width = {
+                fixed = 1920;
+              };
+              default-window-height = {
+                fixed = 1080;
               };
             }
           ];
