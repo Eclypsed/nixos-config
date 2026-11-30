@@ -557,7 +557,12 @@
             }
           ];
           gestures = {
-            hot-corners.enable = false;
+            hot-corners = {
+              bottom-left = false;
+              bottom-right = false;
+              top-left = false;
+              top-right = false;
+            };
           };
           xwayland-satellite = {
             enable = true;
