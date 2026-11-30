@@ -1,5 +1,11 @@
 {
   flake.modules.nixos.vanta = {
+    # logind only treats the laptop as docked while an external display is connected *and* enabled.
+    # When the TV goes into standby it drops hotplug, the dock's MST connector disappears, and with the
+    # lid closed logind falls back to HandleLidSwitch and suspends. The MST re-probe on resume then
+    # races niri, so the TV is never picked back up. Don't suspend on lid close while on AC power.
+    services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
+
     home-manager.sharedModules = [
       {
         services.shikane = {
