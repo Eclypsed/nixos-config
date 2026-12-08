@@ -83,6 +83,12 @@
 
       # programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ]; # Enable this in a module that needs it
 
+      # The Logitech keyboard's receiver (046d:c547) signals a remote wakeup seconds into every
+      # suspend, so the laptop would never stay asleep. The mouse receiver can still wake it.
+      services.udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c547", ATTR{power/wakeup}="disabled"
+      '';
+
       services.openssh.generateHostKeys = true;
       hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAaDVBJdMDFL8r9NQCbaLe+DPHGhGzRv2N7+7m1/U8DP";
 
