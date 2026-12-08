@@ -37,6 +37,9 @@
             session_serialization = false;
             on_force_close = "quit";
             support_kitty_keyboard_protocol = false;
+            # Avoid resizing collapsed stacked panes to one row, which corrupts TUI viewports.
+            # Workaround for https://github.com/zellij-org/zellij/issues/4047
+            pane_frame_style = "full";
 
             ui._children = [
               {
