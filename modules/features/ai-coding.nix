@@ -54,7 +54,10 @@ in
         opencode = {
           enable = true;
           package = llm-packages.opencode;
-          tui.theme = "catppuccin-macchiato";
+          tui.theme = "catppuccin";
+          settings = {
+            update = "disable";
+          };
         };
       };
     };
