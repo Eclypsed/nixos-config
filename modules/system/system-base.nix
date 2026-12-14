@@ -24,6 +24,7 @@
           git
           disktui
           npins
+          speedtest-go
         ];
         variables = {
           EDITOR = "vim";

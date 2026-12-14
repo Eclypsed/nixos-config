@@ -17,8 +17,8 @@
           START_CHARGE_THRESH_BAT1 = 65; # Only STOP_CHARGE_THRESH available on Framework
           STOP_CHARGE_THRESH_BAT1 = 80;
           # Fixes stuttering Hyprland animations on Intel iGPU (https://wiki.hypr.land/Configuring/Performance/)
-          INTEL_GPU_MIN_FREQ_ON_AC = 300;
-          INTEL_GPU_MIN_FREQ_ON_BAT = 300;
+          INTEL_GPU_MIN_FREQ_ON_AC = 500;
+          INTEL_GPU_MIN_FREQ_ON_BAT = 500;
         };
       };
 

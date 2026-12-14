@@ -36,6 +36,10 @@
             default_mode = "locked";
             session_serialization = false;
             on_force_close = "quit";
+            # Zellij messes up some the keyboard translation with this enabled:
+            # - Alt+Shift+. gets read as Alt+.
+            # - Alt+Shit+; gets read as Alt+;
+            # - Ctrl+_ gets dropped entirely
             support_kitty_keyboard_protocol = false;
             # Avoid resizing collapsed stacked panes to one row, which corrupts TUI viewports.
             # Workaround for https://github.com/zellij-org/zellij/issues/4047
