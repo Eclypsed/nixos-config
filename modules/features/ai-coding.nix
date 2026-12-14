@@ -54,7 +54,11 @@ in
         opencode = {
           enable = true;
           package = llm-packages.opencode;
-          tui.theme = "catppuccin";
+          cli = {
+            theme = {
+              name = "catppuccin";
+            };
+          };
           settings = {
             update = "disable";
           };

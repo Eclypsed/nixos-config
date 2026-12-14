@@ -5,9 +5,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:vic/import-tree";
+    import-tree.url = "github:denful/import-tree";
 
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
@@ -32,23 +35,12 @@
     };
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    luciole.url = "github:noctalia-dev/luciole";
-
-    niri-unstable = {
-      url = "github:niri-wm/niri";
-      flake = false;
-    };
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
     niri = {
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.niri-unstable.follows = "niri-unstable";
     };
 
     zen-browser = {
