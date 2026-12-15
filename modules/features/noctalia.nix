@@ -18,16 +18,21 @@
         recommendedServices.enable = true;
       };
 
-      programs.noctalia-greeter = {
+      services.displayManager.noctalia-greeter = {
         enable = true;
         package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
         # Optional configuration
         greeter-args = "";
-        settings.cursor = {
-          theme = "catppuccin-mocha-dark-cursors";
-          size = 16;
-          package = pkgs.catppuccin-cursors.mochaDark;
+        settings = {
+          cursor = {
+            theme = "catppuccin-mocha-dark-cursors";
+            size = 16;
+            package = pkgs.catppuccin-cursors.mochaDark;
+          };
+          output = {
+            refresh_rate = "LG Electronics LG TV SSCR2 0x01010101:120";
+          };
         };
       };
 

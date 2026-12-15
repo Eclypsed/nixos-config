@@ -41,7 +41,15 @@
       config.age = {
         # Need to explicitly set identity paths in case OpenSSH daemon is disabled
         # but the host keys are still generated via services.openssh.generateHostKeys = true
-        identityPaths = map (key: key.path) config.services.openssh.hostKeys;
+        identityPaths = map (key: key.path) (
+          builtins.filter (
+            key:
+            builtins.elem key.type [
+              "ed25519"
+              "rsa"
+            ]
+          ) config.services.openssh.hostKeys
+        );
         rekey = {
           masterIdentities = [ "${self}/secrets/age-yubikey-identity-d9ed335b.pub" ];
           storageMode = "local";

@@ -119,13 +119,11 @@
             # Only applied when Zen is closed during activation, and resets these tabs to their url
             pins = {
               "Command Center" = {
-                id = "a9f97d30-6fad-49ed-bab1-b548fa03aa84";
                 url = "http://100.78.212.35:30054";
                 isEssential = true;
                 position = 1;
               };
               "YouTube" = {
-                id = "a63ed51d-355f-43d1-80f7-6edc105748a4";
                 url = "https://www.youtube.com";
                 isEssential = true;
                 position = 2;
