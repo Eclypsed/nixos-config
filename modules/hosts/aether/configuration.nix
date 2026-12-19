@@ -54,8 +54,7 @@
           ]);
       };
 
-      services.openssh.generateHostKeys = true;
-      hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO6iCfLqH4gSdq1jlyPdEukFmsy4BSk+JMzraUvjMqV1";
+      age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO6iCfLqH4gSdq1jlyPdEukFmsy4BSk+JMzraUvjMqV1";
 
       networking.hostName = "aether";
 

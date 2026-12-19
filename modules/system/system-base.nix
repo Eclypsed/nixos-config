@@ -37,6 +37,7 @@
           experimental-features = [
             "nix-command"
             "flakes"
+            "pipe-operators"
           ];
           extra-substituters = [
             "https://cache.nixos.org"

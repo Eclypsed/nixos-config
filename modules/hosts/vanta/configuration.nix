@@ -73,11 +73,7 @@
           trayscale
           teams-for-linux
           vlc
-
-          # Image viewer - use one of these
           qimgv
-          # gthumb
-          # kdePackages.gwenview
         ];
       };
 
@@ -89,8 +85,7 @@
         ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c547", ATTR{power/wakeup}="disabled"
       '';
 
-      services.openssh.generateHostKeys = true;
-      hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAaDVBJdMDFL8r9NQCbaLe+DPHGhGzRv2N7+7m1/U8DP";
+      age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAaDVBJdMDFL8r9NQCbaLe+DPHGhGzRv2N7+7m1/U8DP";
 
       networking.hostName = "vanta";
       networking.networkmanager.enable = true;
