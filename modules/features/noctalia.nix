@@ -155,13 +155,12 @@
                 action = "screen_off";
                 enabled = true;
               };
-              # I want to figure out the dock-monitor issues before I re-enable this
-              # suspend = {
-              #   timeout = 600;
-              #   action = "suspend";
-              #   lock_before_suspend = true;
-              #   enabled = true;
-              # };
+              suspend = {
+                timeout = 600;
+                action = "suspend";
+                lock_before_suspend = true;
+                enabled = true;
+              };
             };
           };
           plugins = {

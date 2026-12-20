@@ -31,23 +31,13 @@ in
       };
     };
 
-  flake.modules.homeManager.${username} =
-    { config, ... }:
-    {
-      home = {
-        inherit username;
-        homeDirectory = "/home/${username}";
-        stateVersion = "25.05";
-
-        file = {
-          "${config.xdg.userDirs.extraConfig.WALLPAPERS}" = {
-            source = "${self}/assets/wallpapers";
-            recursive = true;
-          };
-          ".face".source = "${self}/assets/profile-picture.jpg";
-        };
-      };
-
-      programs.home-manager.enable = true;
+  flake.modules.homeManager.${username} = {
+    home = {
+      inherit username;
+      homeDirectory = "/home/${username}";
+      stateVersion = "25.05";
     };
+
+    programs.home-manager.enable = true;
+  };
 }
