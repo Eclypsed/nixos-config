@@ -54,8 +54,6 @@
           ]);
       };
 
-      age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO6iCfLqH4gSdq1jlyPdEukFmsy4BSk+JMzraUvjMqV1";
-
       networking.hostName = "aether";
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

@@ -1,0 +1,66 @@
+{
+  self,
+  ...
+}:
+{
+  flake.modules.nixos.vanta = {
+    imports = [ self.modules.nixos.disko ];
+
+    # The layout vanta was first installed with (the NixOS manual's UEFI example). disko mounts
+    # partitions by their GPT label, so the labels must match the disk vanta is running from.
+    disko.devices.disk.main = {
+      type = "disk";
+      device = "/dev/nvme0n1";
+      content = {
+        type = "gpt";
+        partitions = {
+          ESP = {
+            label = "ESP";
+            priority = 1;
+            type = "EF00";
+            size = "512M";
+            content = {
+              type = "filesystem";
+              format = "vfat";
+              extraArgs = [
+                "-F"
+                "32"
+                "-n"
+                "boot"
+              ];
+              mountpoint = "/boot";
+              mountOptions = [
+                "fmask=0077"
+                "dmask=0077"
+              ];
+            };
+          };
+          root = {
+            label = "root";
+            end = "-8G";
+            content = {
+              type = "filesystem";
+              format = "ext4";
+              extraArgs = [
+                "-L"
+                "nixos"
+              ];
+              mountpoint = "/";
+            };
+          };
+          swap = {
+            label = "swap";
+            size = "100%";
+            content = {
+              type = "swap";
+              extraArgs = [
+                "-L"
+                "swap"
+              ];
+            };
+          };
+        };
+      };
+    };
+  };
+}
