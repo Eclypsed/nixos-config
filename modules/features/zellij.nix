@@ -33,6 +33,8 @@
           settings = {
             theme = "catppuccin-mocha";
             show_startup_tips = false;
+            show_release_notes = false; # "What's new" popup on the first run of each version
+            show_setup_screen = false; # Desktop integration setup offer on new sessions
             default_mode = "locked";
             session_serialization = false;
             on_force_close = "quit";
