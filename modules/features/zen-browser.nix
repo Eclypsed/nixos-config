@@ -33,6 +33,8 @@
             in
             if pinned then base // { default_area = "navbar"; } else base;
 
+          inherit (config.constants) eclypsecloud;
+
           mkExtensionSettings = builtins.mapAttrs (
             _: entry: if builtins.isAttrs entry then entry else mkExtensionEntry { id = entry; }
           );
@@ -125,7 +127,7 @@
             # Only applied when Zen is closed during activation, and resets these tabs to their url
             pins = {
               "Command Center" = {
-                url = "http://100.78.212.35:30054";
+                url = "http://${eclypsecloud.hostname}:${toString eclypsecloud.homepagePort}";
                 isEssential = true;
                 position = 1;
               };

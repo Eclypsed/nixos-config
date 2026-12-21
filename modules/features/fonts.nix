@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.fonts =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       home.packages = with pkgs; [
         # Maple Mono
@@ -17,12 +17,13 @@
         noto-fonts-color-emoji
       ];
 
+      # The packages above provide the fonts named in constants.fonts
       fonts.fontconfig = {
         enable = true;
         defaultFonts = {
-          sansSerif = [ "Noto Sans" ];
+          sansSerif = [ config.constants.fonts.sansSerif ];
           monospace = [
-            "Maple Mono"
+            config.constants.fonts.monospace
             "JetBrainsMono Nerd Font"
           ];
           emoji = [ "Noto Color Emoji" ];

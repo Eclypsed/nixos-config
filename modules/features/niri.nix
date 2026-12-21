@@ -124,8 +124,8 @@
             center-focused-column = "never";
           };
           cursor = {
-            size = config.home.pointerCursor.size;
-            theme = config.home.pointerCursor.name;
+            inherit (config.constants.cursor) size;
+            theme = config.constants.cursor.name;
             hide-when-typing = true;
           };
           hotkey-overlay = {

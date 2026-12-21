@@ -25,7 +25,7 @@
           font = {
             normal = {
               size = 12;
-              family = builtins.head config.fonts.fontconfig.defaultFonts.monospace;
+              family = config.constants.fonts.monospace;
             };
           };
           theme = {

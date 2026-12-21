@@ -17,7 +17,7 @@
           "--accept-routes=true"
         ];
         extraSetFlags = [
-          "--operator=eclypse"
+          "--operator=${config.constants.username}"
         ];
       };
 

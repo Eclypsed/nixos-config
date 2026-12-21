@@ -15,6 +15,6 @@
 
       environment.systemPackages = [ pkgs.distrobox ];
 
-      users.extraGroups.vboxusers.members = [ "eclypse" ];
+      users.extraGroups.vboxusers.members = [ config.constants.username ];
     };
 }

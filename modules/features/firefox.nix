@@ -17,6 +17,8 @@
           nurpkgs = pkgs;
           inherit pkgs;
         }).repos.rycee.firefox-addons;
+
+      inherit (config.constants) eclypsecloud;
     in
     {
       imports = [
@@ -64,7 +66,7 @@
             Locked = true;
           };
           Homepage = {
-            URL = "http://100.78.212.35:30054";
+            URL = "http://${eclypsecloud.hostname}:${toString eclypsecloud.homepagePort}";
             Locked = true;
             StartPage = "homepage";
           };
@@ -183,7 +185,7 @@
           displaySidebarTools = true;
           displayTitles = false;
           font = {
-            family = builtins.head config.fonts.fontconfig.defaultFonts.monospace;
+            family = config.constants.fonts.monospace;
             size = "15px";
             accent = "#313244";
           };

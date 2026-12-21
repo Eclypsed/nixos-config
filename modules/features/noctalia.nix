@@ -5,7 +5,7 @@
 }:
 {
   flake.modules.nixos.noctalia =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       imports = [
         inputs.noctalia.nixosModules.default
@@ -26,9 +26,8 @@
         greeter-args = "";
         settings = {
           cursor = {
-            theme = "catppuccin-mocha-dark-cursors";
-            size = 16;
-            package = pkgs.catppuccin-cursors.mochaDark;
+            theme = config.constants.cursor.name;
+            inherit (config.constants.cursor) size package;
           };
         };
       };
@@ -61,7 +60,7 @@
         enable = true;
         settings = {
           shell = {
-            font_family = "Noto Sans";
+            font_family = config.constants.fonts.sansSerif;
             avatar_path = "${config.home.homeDirectory}/.face";
             show_location = false;
             offline_mode = false;

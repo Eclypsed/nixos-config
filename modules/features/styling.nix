@@ -1,7 +1,7 @@
 {
   flake.modules.homeManager.styling =
     {
-      # config,
+      config,
       pkgs,
       ...
     }:
@@ -9,9 +9,7 @@
       home = {
         pointerCursor = {
           enable = true;
-          name = "catppuccin-mocha-dark-cursors";
-          package = pkgs.catppuccin-cursors.mochaDark;
-          size = 16;
+          inherit (config.constants.cursor) name package size;
           x11.enable = true;
           gtk.enable = true;
         };

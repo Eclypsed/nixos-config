@@ -6,10 +6,11 @@
   flake.modules.nixos.system-base =
     { pkgs, ... }:
     {
-      # Flake infrastructure every host needs (modules/nix/)
-      imports = with self.modules.nixos; [
-        nix-settings
-        secrets
+      imports = [
+        self.modules.generic.constants
+        # Flake infrastructure every host needs (modules/nix/)
+        self.modules.nixos.nix-settings
+        self.modules.nixos.secrets
       ];
 
       environment = {

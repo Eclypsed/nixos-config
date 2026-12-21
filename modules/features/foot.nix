@@ -9,7 +9,7 @@
           main = {
             term = "xterm-256color";
             dpi-aware = "no";
-            font = "${builtins.head config.fonts.fontconfig.defaultFonts.monospace}:size=12";
+            font = "${config.constants.fonts.monospace}:size=12";
             pad = "10x10";
           };
           mouse = {

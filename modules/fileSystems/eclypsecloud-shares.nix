@@ -9,22 +9,20 @@
       config,
       ...
     }:
+    let
+      share =
+        destination: resource:
+        self.factory.nixos.cifs {
+          inherit destination resource;
+          host = config.constants.eclypsecloud.hostname;
+          credentialsPath = config.age.secrets.eclypsecloud-eclypse.path;
+          uid = config.users.users.${config.constants.username}.uid;
+        };
+    in
     {
-      imports = with self.factory.nixos; [
-        (cifs {
-          destination = "/mnt/EclypseCloud";
-          host = "100.78.212.35";
-          resource = "EclypseCloud";
-          credentialsPath = config.age.secrets.eclypsecloud-eclypse.path;
-          uid = config.users.users.eclypse.uid;
-        })
-        (cifs {
-          destination = "/mnt/Music";
-          host = "100.78.212.35";
-          resource = "music";
-          credentialsPath = config.age.secrets.eclypsecloud-eclypse.path;
-          uid = config.users.users.eclypse.uid;
-        })
+      imports = [
+        (share "/mnt/EclypseCloud" "EclypseCloud")
+        (share "/mnt/Music" "music")
       ];
 
       age.secrets.eclypsecloud-eclypse.rekeyFile = "${self}/secrets/eclypsecloud-eclypse.age";
