@@ -17,7 +17,6 @@
       imports = with self.modules.nixos; [
         wsl
         system-base
-        agenix
         yubikey
 
         # Users
@@ -25,25 +24,7 @@
       ];
 
       home-manager.users.eclypse = {
-        imports = with self.modules.homeManager; [
-          ai-coding
-          bat
-          btop
-          devenv
-          eza
-          fastfetch
-          fzf
-          git
-          helix
-          ssh
-          starship
-          styling
-          xdg
-          yazi
-          zellij
-          zoxide
-          zsh
-        ];
+        imports = [ self.modules.homeManager.cli ];
       };
 
       networking.hostName = "aether";

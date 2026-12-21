@@ -7,8 +7,13 @@ let
 in
 {
   flake.modules.nixos.${username} =
-    { config, pkgs, ... }:
+    { config, ... }:
     {
+      imports = with self.modules.nixos; [
+        home-manager
+        zsh
+      ];
+
       users.users.${username} = {
         isNormalUser = true;
         uid = 1000;
@@ -21,7 +26,7 @@ in
           "dialout"
         ];
         hashedPasswordFile = config.age.secrets.eclypse-password.path;
-        shell = pkgs.zsh;
+        shell = config.programs.zsh.package;
       };
 
       age.secrets.eclypse-password.rekeyFile = "${self}/secrets/eclypse-password.age";

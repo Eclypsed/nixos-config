@@ -25,7 +25,7 @@ in
       agenix-rekey.nixosConfigurations = inputs.self.nixosConfigurations;
     };
 
-  flake.modules.nixos.agenix =
+  flake.modules.nixos.secrets =
     {
       config,
       lib,

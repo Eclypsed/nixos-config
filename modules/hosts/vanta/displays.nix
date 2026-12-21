@@ -6,6 +6,9 @@
     # races niri, so the TV is never picked back up. Don't suspend on lid close while on AC power.
     services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
+    services.displayManager.noctalia-greeter.settings.output.refresh_rate =
+      "LG Electronics LG TV SSCR2 0x01010101:120";
+
     home-manager.sharedModules = [
       {
         services.shikane = {

@@ -10,6 +10,12 @@
         inputs.zen-browser.homeModules.twilight
       ];
 
+      # setAsDefaultBrowser (below) claims the web types; these are the ones it leaves out
+      xdg.mimeApps.defaultApplications = {
+        "application/pdf" = [ "zen-twilight.desktop" ];
+        "application/x-xpinstall" = [ "zen-twilight.desktop" ];
+      };
+
       programs.zen-browser =
         let
           mkPluginUrl = id: "https://addons.mozilla.org/firefox/downloads/latest/${id}/latest.xpi";

@@ -1,0 +1,18 @@
+{
+  flake.modules.nixos.vanta = {
+    # Hardware-specific TLP tuning, merged into the settings from the power-management feature
+    services.tlp.settings = {
+      START_CHARGE_THRESH_BAT1 = 65; # Only STOP_CHARGE_THRESH available on Framework
+      STOP_CHARGE_THRESH_BAT1 = 80;
+      # Fixes stuttering Hyprland animations on Intel iGPU (https://wiki.hypr.land/Configuring/Performance/)
+      INTEL_GPU_MIN_FREQ_ON_AC = 500;
+      INTEL_GPU_MIN_FREQ_ON_BAT = 500;
+    };
+
+    # The Logitech keyboard's receiver (046d:c547) signals a remote wakeup seconds into every
+    # suspend, so the laptop would never stay asleep. The mouse receiver can still wake it.
+    services.udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c547", ATTR{power/wakeup}="disabled"
+    '';
+  };
+}

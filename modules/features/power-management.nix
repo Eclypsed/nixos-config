@@ -14,11 +14,6 @@
           CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
           PLATFORM_PROFILE_ON_AC = "performance";
           PLATFORM_PROFILE_ON_BAT = "balanced";
-          START_CHARGE_THRESH_BAT1 = 65; # Only STOP_CHARGE_THRESH available on Framework
-          STOP_CHARGE_THRESH_BAT1 = 80;
-          # Fixes stuttering Hyprland animations on Intel iGPU (https://wiki.hypr.land/Configuring/Performance/)
-          INTEL_GPU_MIN_FREQ_ON_AC = 500;
-          INTEL_GPU_MIN_FREQ_ON_BAT = 500;
         };
       };
 

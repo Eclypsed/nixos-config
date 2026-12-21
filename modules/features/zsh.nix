@@ -1,4 +1,11 @@
 {
+  # System side, for users whose login shell is zsh: NixOS requires programs.zsh.enable for that,
+  # and linking /share/zsh exposes system packages' completions to the Home Manager zsh.
+  flake.modules.nixos.zsh = {
+    programs.zsh.enable = true;
+    environment.pathsToLink = [ "/share/zsh" ];
+  };
+
   flake.modules.homeManager.zsh =
     { config, ... }:
     {

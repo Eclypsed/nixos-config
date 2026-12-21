@@ -6,6 +6,12 @@
       ...
     }:
     {
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "application/json"
+        "application/xml"
+        "text/xml"
+      ] (_: [ "Helix.desktop" ]);
+
       programs.helix = {
         enable = true;
         defaultEditor = true;

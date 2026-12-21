@@ -36,13 +36,11 @@
       packages = {
         ccase = pkgs.callPackage "${self}/packages/ccase.nix" { };
         heybrochecklog = pkgs.callPackage "${self}/packages/heybrochecklog.nix" { };
-        pywalfox-native = pkgs.callPackage "${self}/packages/pywalfox-native.nix" { };
       };
       overlayAttrs = {
         inherit (config.packages)
           ccase
           heybrochecklog
-          pywalfox-native
           ;
 
         pythonPackagesExtensions = pkgs.pythonPackagesExtensions ++ [ python-extensions ];

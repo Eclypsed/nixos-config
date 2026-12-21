@@ -36,7 +36,7 @@ configuration and copies its key onto it, all over SSH. **This erases the disks 
 You need:
 
 - A host configuration in `modules/hosts/<host>/` with `networking.hostName = "<host>"`, which
-  imports the `disko` aspect and declares `disko.devices` (see `modules/hosts/vanta/disko.nix`).
+  imports disko's NixOS module and declares `disko.devices` (see `modules/hosts/vanta/disko.nix`).
 - The machine booted into the [NixOS installer](https://nixos.org/download/#nixos-iso). On its
   console, run `sudo passwd` to set a root password for SSH, and `ip addr` for its address.
 - The YubiKey, for `agenix rekey`.
@@ -99,7 +99,7 @@ Then run `agenix rekey -a` on vanta, commit, and rebuild the host. For aether: c
 the host rebuilds with its new `.pub`, or it can't decrypt its secrets (including its user's
 password).
 
-Once both are moved, delete `usesSshHostKey` from `modules/features/agenix.nix` and this section.
+Once both are moved, delete `usesSshHostKey` from `modules/nix/tools/secrets.nix` and this section.
 
 ## TODO
 

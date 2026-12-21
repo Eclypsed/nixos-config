@@ -30,9 +30,6 @@
             size = 16;
             package = pkgs.catppuccin-cursors.mochaDark;
           };
-          output = {
-            refresh_rate = "LG Electronics LG TV SSCR2 0x01010101:120";
-          };
         };
       };
 
