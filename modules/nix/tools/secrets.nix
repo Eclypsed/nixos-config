@@ -41,10 +41,6 @@ in
         |> lib.splitString " "
         |> lib.take 2
         |> lib.concatStringsSep " ";
-
-      # Transitional: hosts installed before they had their own age key still have their SSH host
-      # key in their .pub file and decrypt with it. Remove once every host is migrated (README).
-      usesSshHostKey = hasPubkey && lib.hasPrefix "ssh-ed25519 " pubkey;
     in
     {
       imports = [
@@ -53,7 +49,7 @@ in
       ];
 
       age = {
-        identityPaths = if usesSshHostKey then [ "/etc/ssh/ssh_host_ed25519_key" ] else [ hostKeyPath ];
+        identityPaths = [ hostKeyPath ];
         rekey = {
           # Without a .pub file agenix-rekey falls back to a placeholder key and warns: the system
           # still builds, but none of its secrets can be decrypted.

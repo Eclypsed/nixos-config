@@ -82,32 +82,13 @@ Reinstalling a host is the same, minus step 1: step 2 gives it a new key, so its
 working. To reinstall vanta, run nixos-anywhere from another machine; if only vanta can use the
 YubiKey, run `agenix rekey -a` there before wiping it.
 
-## Moving vanta and aether to their own keys
-
-vanta and aether were installed before hosts had their own age key: their `.pub` files still hold
-their SSH host key, and they decrypt with `/etc/ssh/ssh_host_ed25519_key`. To move one over, run
-this on that host:
-
-```sh
-sudo install -d -m 700 /var/lib/agenix
-age-keygen | sudo install -m 600 /dev/stdin /var/lib/agenix/host.key
-sudo cat /var/lib/agenix/host.key | age-keygen -y > "secrets/host-keys/$(hostname).pub"
-```
-
-Then run `agenix rekey -a` on vanta, commit, and rebuild the host. For aether: commit and push its
-`.pub`, rekey on vanta and push, then pull and rebuild on aether. The key must be in place before
-the host rebuilds with its new `.pub`, or it can't decrypt its secrets (including its user's
-password).
-
-Once both are moved, delete `usesSshHostKey` from `modules/nix/tools/secrets.nix` and this section.
-
 ## TODO
 
 - [ ] Onyx config
 - [ ] Umbra config
   - [ ] Add nix-darwin support
 - [x] disko
-- [ ] Move vanta and aether to their own age keys
+- [x] Move vanta and aether to their own age keys
 - [ ] Post-quantum master identity, once agenix-rekey supports age-plugin-yubikey's `age1tagpq1`
       recipients (or a post-quantum YubiKey), then rotate every secret
 - [ ] impermanence OR preservation (persist `/var/lib/agenix/host.key`)
