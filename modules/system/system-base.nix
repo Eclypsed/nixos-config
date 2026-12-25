@@ -17,8 +17,6 @@
         systemPackages = with pkgs; [
           vim
           git
-          disktui
-          speedtest-go
         ];
         variables = {
           EDITOR = "vim";
