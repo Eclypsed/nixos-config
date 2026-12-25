@@ -1,5 +1,11 @@
 {
   flake.modules.nixos.vanta = {
+    # logind only treats the laptop as docked while an external display is connected *and* enabled.
+    # When the TV goes into standby it drops hotplug, the dock's MST connector disappears, and with the
+    # lid closed logind falls back to HandleLidSwitch and suspends. The MST re-probe on resume then
+    # races niri, so the TV is never picked back up. Don't suspend on lid close while on AC power.
+    services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
+
     # Hardware-specific TLP tuning, merged into the settings from the power-management feature
     services.tlp.settings = {
       START_CHARGE_THRESH_BAT1 = 65; # Only STOP_CHARGE_THRESH available on Framework
