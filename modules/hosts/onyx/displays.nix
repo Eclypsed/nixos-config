@@ -1,0 +1,38 @@
+{
+  flake.modules.nixos.onyx = {
+    services.displayManager.noctalia-greeter.settings.output.refresh_rate =
+      "LG Electronics LG TV SSCR2 0x01010101:120";
+
+    home-manager.sharedModules = [
+      {
+        services.shikane = {
+          enable = true;
+          settings = {
+            profile = [
+              {
+                name = "Main";
+                output = [
+                  {
+                    search = [
+                      "m=LG TV SSCR2"
+                      "s=0x01010101"
+                      "v=LG Electronics"
+                    ];
+                    enable = true;
+                    scale = 1.0;
+                    mode = {
+                      width = 3840;
+                      height = 2160;
+                      refresh = 120;
+                    };
+                    position = "0,0";
+                  }
+                ];
+              }
+            ];
+          };
+        };
+      }
+    ];
+  };
+}

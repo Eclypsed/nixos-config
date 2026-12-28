@@ -21,7 +21,7 @@
         ];
       };
 
-      age.secrets.tailscale-auth.rekeyFile = "${self}/secrets/tailscale-auth.age";
+      age.secrets.tailscale-auth.rekeyFile = "${self}/secrets/originals/tailscale-auth.age";
 
       # Taildrop
       systemd.user.services.taildrop = {

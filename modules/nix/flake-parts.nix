@@ -20,13 +20,20 @@
     perSystem =
       { config, pkgs, ... }:
       {
-        options.devShellPackages = lib.mkOption {
-          type = lib.types.listOf lib.types.package;
-          default = [ ];
+        options = {
+          devShellPackages = lib.mkOption {
+            type = lib.types.listOf lib.types.package;
+            default = [ ];
+          };
+          devShellEnv = lib.mkOption {
+            type = lib.types.attrsOf lib.types.str;
+            default = { };
+          };
         };
 
         config.devShells.default = pkgs.mkShell {
           packages = config.devShellPackages;
+          env = config.devShellEnv;
         };
       };
   };

@@ -10,15 +10,5 @@
       environment.systemPackages = [
         pkgs.age-plugin-yubikey
       ];
-
-      services = {
-        yubikey-agent.enable = true;
-        udev = {
-          enable = true;
-          packages = with pkgs; [
-            yubikey-personalization
-          ];
-        };
-      };
     };
 }

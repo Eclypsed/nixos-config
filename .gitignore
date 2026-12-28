@@ -6,3 +6,7 @@ result-*
 # Ignore automatically generated direnv output
 .direnv
 
+# ---> mdBook
+# Output of `mdbook build docs` and `mdbook serve docs`
+docs/book
+

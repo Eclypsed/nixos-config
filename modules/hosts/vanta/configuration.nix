@@ -46,8 +46,6 @@
           zen-browser
         ];
         home.packages = with pkgs; [
-          obsidian
-          trayscale
           teams-for-linux
           vlc
         ];

@@ -5,8 +5,11 @@
       enableDefaultConfig = false;
       settings = {
         "*" = {
-          AddKeysToAgent = "yes";
-          IdentityFile = "${config.home.homeDirectory}/.ssh/id_ed25519_sk_rk";
+          # Every YubiKey's SSH key: whichever is plugged in signs
+          IdentityFile = map (name: "${config.home.homeDirectory}/.ssh/${name}") [
+            "id_ed25519_sk_rk_alpha"
+            "id_ed25519_sk_rk_beta"
+          ];
         };
         "stu" = {
           Hostname = "stu.cs.jmu.edu";

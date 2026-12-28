@@ -29,7 +29,7 @@ in
         shell = config.programs.zsh.package;
       };
 
-      age.secrets.eclypse-password.rekeyFile = "${self}/secrets/eclypse-password.age";
+      age.secrets.eclypse-password.rekeyFile = "${self}/secrets/originals/eclypse-password.age";
 
       home-manager.users.${username} = {
         imports = [ self.modules.homeManager.${username} ];

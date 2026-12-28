@@ -25,7 +25,7 @@
         (share "/mnt/Music" "music")
       ];
 
-      age.secrets.eclypsecloud-eclypse.rekeyFile = "${self}/secrets/eclypsecloud-eclypse.age";
+      age.secrets.eclypsecloud-eclypse.rekeyFile = "${self}/secrets/originals/eclypsecloud-eclypse.age";
 
       environment.systemPackages = with pkgs; [
         cifs-utils
