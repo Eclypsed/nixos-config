@@ -17,7 +17,6 @@
       imports = with self.modules.nixos; [
         wsl
         system-base
-        yubikey
 
         # Users
         eclypse
