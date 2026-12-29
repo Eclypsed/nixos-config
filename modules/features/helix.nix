@@ -25,7 +25,6 @@
           clippy # Rust linter
           lldb # Debugger for llvm languages
           marksman # Markdown language server
-          markdown-oxide # Markdown PKM language server
           rumdl # Markdown linter and formatter
           libclang # C language family frontend for LLVM
           typescript-language-server # Typescript language server
@@ -155,14 +154,19 @@
             }
             {
               name = "markdown";
+              language-servers = [
+                "marksman"
+                # rumdl also does links, completion and rename, but marksman owns navigation
+                {
+                  name = "rumdl";
+                  only-features = [
+                    "diagnostics"
+                    "code-action"
+                    "format"
+                  ];
+                }
+              ];
               auto-format = true;
-              formatter = {
-                command = lib.getExe pkgs.rumdl;
-                args = [
-                  "fmt"
-                  "-"
-                ];
-              };
             }
             {
               name = "c";
@@ -356,6 +360,22 @@
               cargo.targetDir = true;
               check.command = "check";
               check.workspace = false;
+            };
+            # LSP mode lints live and formats in memory; unlike `rumdl fmt -` it never writes a .rumdl_cache
+            rumdl = {
+              command = lib.getExe pkgs.rumdl;
+              args = [ "server" ];
+              config = {
+                # Default is editorFirst, which overrides a project's own rumdl config; this
+                # uses the settings below only when the project has none (undocumented as of 0.3.10)
+                configurationPreference = "filesystemFirst";
+                settings.MD013 = {
+                  line-length = 80;
+                  reflow = true; # Hard-wrap prose on format instead of just warning
+                  reflow-mode = "normalize"; # Refill whole paragraphs, so edits don't leave ragged short lines
+                  code-blocks = false; # Code can't be rewrapped, so don't warn about it
+                };
+              };
             };
             emmet-language-server = {
               command = lib.getExe pkgs.emmet-language-server;
