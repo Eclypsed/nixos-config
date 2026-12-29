@@ -19,7 +19,9 @@ serves it locally; `nix build .#docs` renders it to `result/`.
 - [ ] Umbra config
   - [ ] Add nix-darwin support
 - [x] disko
-- [ ] LUKS + YubiKey unlock on vanta (needs a reinstall, like onyx's layout)
+- [ ] Reinstall vanta with onyx's disk layout: 1G ESP, and LUKS (YubiKey-only unlock) holding
+      btrfs subvolumes and a swapfile. Move `modules/hosts/onyx/disko.nix` into a shared feature
+      then, with the device and swap size set per host.
 - [x] Move vanta and aether to their own age keys
 - [x] Post-quantum master identities (age-plugin-yubikey's `tagpq`), then rotate every secret
 - [ ] Move alpha's age identity from PIV slot 83 to 82, where the classic one was. The key can't be

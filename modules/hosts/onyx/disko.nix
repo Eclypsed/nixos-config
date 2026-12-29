@@ -15,7 +15,7 @@
     in
     {
       # disko derives fileSystems and swapDevices from this layout, and nixos-anywhere uses it to
-      # partition and format the disk when installing (see README)
+      # partition and format the disk when installing (see docs/src/hosts/installing.md)
       imports = [ inputs.disko.nixosModules.disko ];
 
       disko.devices.disk.main = {
@@ -42,17 +42,23 @@
             };
             # Everything but the ESP is encrypted, swap included. Unlocks with either YubiKey (PIN, then
             # touch). It's formatted with a temporary passphrase, which is wiped once the YubiKeys
-            # are enrolled (see README).
+            # are enrolled (see docs/src/hosts/disk-encryption.md).
             root = {
               size = "100%";
               content = {
                 type = "luks";
                 name = "cryptroot";
-                # Only read while installing: nixos-anywhere copies the passphrase here (see README).
+                # Only read while installing: nixos-anywhere copies the passphrase here (see
+                # docs/src/hosts/installing.md). Without it, disko asks for one twice instead.
                 passwordFile = "/tmp/luks-passphrase";
+                # settings go into boot.initrd.luks.devices, so they apply at every boot. (disko's
+                # extraOpenArgs only apply when disko itself opens the disk while installing.)
                 settings = {
                   # Pass TRIM through to the SSD. This reveals which blocks are unused, not their contents.
                   allowDiscards = true;
+                  # Encrypt and decrypt right in the I/O path instead of queueing to dm-crypt's
+                  # worker threads: lower latency on NVMe.
+                  bypassWorkqueues = true;
                   # Wait for a YubiKey for as long as it takes: with the passphrase wiped, there's
                   # nothing to fall back to. Until a YubiKey is enrolled, it asks for the passphrase.
                   crypttabExtraOpts = [

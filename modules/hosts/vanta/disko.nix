@@ -5,11 +5,12 @@
 {
   flake.modules.nixos.vanta = {
     # disko derives fileSystems and swapDevices from this layout, and nixos-anywhere uses it to
-    # partition and format the disk when installing (see README)
+    # partition and format the disk when installing (see docs/src/hosts/installing.md)
     imports = [ inputs.disko.nixosModules.disko ];
 
     # The layout vanta was first installed with (the NixOS manual's UEFI example). disko mounts
     # partitions by their GPT label, so the labels must match the disk vanta is running from.
+    # When vanta is reinstalled, it switches to onyx's layout (see the README's TODO).
     disko.devices.disk.main = {
       type = "disk";
       device = "/dev/nvme0n1";
