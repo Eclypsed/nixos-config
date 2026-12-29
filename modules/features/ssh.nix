@@ -11,26 +11,6 @@
             "id_ed25519_sk_rk_beta"
           ];
         };
-        "stu" = {
-          Hostname = "stu.cs.jmu.edu";
-          User = "tamassno";
-          LocalForward = [
-            {
-              bind.port = 5432;
-              host = {
-                address = "data.cs.jmu.edu";
-                port = 5432;
-              };
-            }
-          ];
-          ServerAliveCountMax = 5;
-          ServerAliveInterval = 60;
-        };
-        "cluster" = {
-          Hostname = "login02.cluster.cs.jmu.edu";
-          User = "tamassno";
-          ProxyJump = "stu";
-        };
       };
     };
   };
