@@ -12,7 +12,6 @@
     { pkgs, ... }:
     {
       imports = with self.modules.nixos; [
-        ./_hardware_configuration.nix
         nvidia
         system-base
         bluetooth
@@ -50,10 +49,6 @@
       };
 
       # programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ]; # Enable this in a module that needs it
-
-      # Also set by _hardware-configuration.nix once it's generated. Until then, agenix-rekey's
-      # commands (which evaluate every host) fail without it.
-      nixpkgs.hostPlatform = "x86_64-linux";
 
       networking.hostName = "onyx";
       networking.networkmanager.enable = true;
