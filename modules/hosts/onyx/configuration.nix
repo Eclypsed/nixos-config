@@ -12,6 +12,7 @@
     { pkgs, ... }:
     {
       imports = with self.modules.nixos; [
+        ./_hardware_configuration.nix
         nvidia
         system-base
         bluetooth
