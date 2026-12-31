@@ -33,6 +33,8 @@ in
 
       home-manager.users.${username} = {
         imports = [ self.modules.homeManager.${username} ];
+        # Home is created along with the host, so they share a state version
+        home.stateVersion = config.system.stateVersion;
       };
     };
 
@@ -40,7 +42,6 @@ in
     home = {
       inherit username;
       homeDirectory = "/home/${username}";
-      stateVersion = "25.05";
     };
 
     programs.home-manager.enable = true;
