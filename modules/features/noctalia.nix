@@ -81,6 +81,9 @@
             auto_locate = false;
             address = "Washington DC";
           };
+          audio = {
+            enable_sounds = false;
+          };
           bar = {
             main = {
               enabled = true;
