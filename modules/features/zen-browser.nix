@@ -4,7 +4,12 @@
 }:
 {
   flake.modules.homeManager.zen-browser =
-    { pkgs, config, ... }:
+    {
+      pkgs,
+      config,
+      lib,
+      ...
+    }:
     {
       imports = [
         inputs.zen-browser.homeModules.twilight
@@ -15,6 +20,43 @@
         "application/pdf" = [ "zen-twilight.desktop" ];
         "application/x-xpinstall" = [ "zen-twilight.desktop" ];
       };
+
+      # Pins are only merged into an existing session file, which Zen doesn't write until its first
+      # run, so a new profile would open without them. Seed one holding just the space Zen would
+      # have created itself (it discards sessions that have none). prefs.js means Zen has already
+      # run, in which case a missing session is left for Zen to recover from its own backups.
+      home.activation.seedZenProfile =
+        let
+          profileDir = "${config.programs.zen-browser.profilesPath}/${config.home.username}";
+          session = pkgs.writeText "zen-initial-session.json" (
+            builtins.toJSON {
+              spaces = [
+                {
+                  uuid = "{b5a1c2f0-7d43-4e8b-9c16-3f2e8d0a6b71}";
+                  name = "Space";
+                  containerTabId = 0;
+                  theme = {
+                    type = "gradient";
+                    gradientColors = [ ];
+                    opacity = 0.5;
+                    texture = 0;
+                  };
+                }
+              ];
+            }
+          );
+          # Without a last version, Zen announces "Update Complete!" on a brand new profile
+          prefs = pkgs.writeText "zen-initial-prefs.js" ''
+            user_pref("zen.updates.last-version", "${config.programs.zen-browser.package.version}");
+          '';
+        in
+        lib.hm.dag.entryBetween [ "zen-browser-${config.home.username}" ] [ "writeBoundary" ] ''
+          if [[ ! -e "${profileDir}/prefs.js" && ! -e "${profileDir}/zen-sessions.jsonlz4" ]]; then
+            run mkdir -p "${profileDir}"
+            run ${lib.getExe pkgs.mozlz4a} ${session} "${profileDir}/zen-sessions.jsonlz4"
+            run install -m 600 ${prefs} "${profileDir}/prefs.js"
+          fi
+        '';
 
       programs.zen-browser =
         let
@@ -105,6 +147,10 @@
             settings = {
               # Auto-enable extensions
               "extensions.autoDisableScopes" = 0;
+              # Skip the setup wizard, which also creates the "zen basics" folder when it finishes
+              "zen.welcome-screen.seen" = true;
+              # Privacy policy tab opened on first run, which OverrideFirstRunPage doesn't cover
+              "startup.homepage_welcome_url.additional" = "";
               # Make the window background (sidebar and the border around the page) transparent so
               # niri can blur behind it. Page content stays opaque since
               # browser.tabs.allow_transparent_browser is left off.
