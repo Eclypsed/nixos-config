@@ -4,7 +4,7 @@ My personal nixos configuration. Utilizes the dendritic pattern to manage my
 devices:
 
 - Vanta: Framework 13 (12th Gen Intel)
-- Onyx: Desktop Workstation [TODO](README#TODO)
+- Onyx: Desktop Workstation
 - Umbra: Mackbook (2015) [TODO](README#TODO)
 - Aether: Work machine WSL2
 
@@ -18,7 +18,7 @@ encryption, secrets and the YubiKeys. Inside `nix develop`,
 
 ## TODO
 
-- [ ] Onyx config
+- [x] Onyx config
 - [ ] Umbra config
   - [ ] Add nix-darwin support
 - [x] disko
@@ -40,3 +40,5 @@ encryption, secrets and the YubiKeys. Inside `nix develop`,
   - [ ] QT
   - [x] Icons
   - [ ] Move to neutral color scheme
+- [ ] CachyOS Kernels?
+- [ ] Add OMP
