@@ -14,6 +14,13 @@
 
       programs.helix = {
         enable = true;
+        # 25.07.1 doesn't mark where a redraw starts and ends, so zellij sometimes shows half of one and
+        # the screen updates top first. Backport of the fix on helix master, drop it on the next release.
+        package = pkgs.helix.override {
+          helix-unwrapped = pkgs.helix-unwrapped.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ../../packages/helix-synchronized-output.patch ];
+          });
+        };
         defaultEditor = true;
         extraPackages = with pkgs; [
           ty # Python static type checker

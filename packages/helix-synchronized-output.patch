@@ -1,0 +1,62 @@
+--- a/helix-tui/src/backend/crossterm.rs
++++ b/helix-tui/src/backend/crossterm.rs
+@@ -11,7 +11,7 @@
+         Attribute as CAttribute, Color as CColor, Colors, Print, SetAttribute, SetBackgroundColor,
+         SetColors, SetForegroundColor,
+     },
+-    terminal::{self, Clear, ClearType},
++    terminal::{self, BeginSynchronizedUpdate, Clear, ClearType, EndSynchronizedUpdate},
+     Command,
+ };
+ use helix_view::{
+@@ -329,6 +329,14 @@
+         execute!(self.buffer, Clear(ClearType::All))
+     }
+ 
++    fn start_sync(&mut self) -> io::Result<()> {
++        queue!(self.buffer, BeginSynchronizedUpdate)
++    }
++
++    fn end_sync(&mut self) -> io::Result<()> {
++        queue!(self.buffer, EndSynchronizedUpdate)
++    }
++
+     fn size(&self) -> io::Result<Rect> {
+         let (width, height) =
+             terminal::size().map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
+--- a/helix-tui/src/backend/mod.rs
++++ b/helix-tui/src/backend/mod.rs
+@@ -42,4 +42,12 @@
+     fn size(&self) -> Result<Rect, io::Error>;
+     /// Flushes the terminal buffer
+     fn flush(&mut self) -> Result<(), io::Error>;
++    /// Tells the terminal to hold rendering until `end_sync`
++    fn start_sync(&mut self) -> Result<(), io::Error> {
++        Ok(())
++    }
++    /// Ends the synchronized frame
++    fn end_sync(&mut self) -> Result<(), io::Error> {
++        Ok(())
++    }
+ }
+--- a/helix-tui/src/terminal.rs
++++ b/helix-tui/src/terminal.rs
+@@ -180,6 +180,9 @@
+         // // Terminal. Thus, we're taking the important data out of the Frame and dropping it.
+         // let cursor_position = frame.cursor_position;
+ 
++        // One synchronized frame for the whole draw
++        self.backend.start_sync()?;
++
+         // Draw to stdout
+         self.flush()?;
+ 
+@@ -192,6 +195,8 @@
+             kind => self.show_cursor(kind)?,
+         }
+ 
++        self.backend.end_sync()?;
++
+         // Swap buffers
+         self.buffers[1 - self.current].reset();
+         self.current = 1 - self.current;
