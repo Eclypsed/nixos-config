@@ -2,6 +2,14 @@
   flake.modules.homeManager.foot =
     { config, ... }:
     {
+      # Launchers (e.g. vicinae) run `Terminal=true` apps in the first terminal emulator they find
+      # unless one is set here. Since 0.46, zellij ships a .desktop file for its own terminal, which
+      # otherwise gets picked over foot.
+      xdg.terminal-exec = {
+        enable = true;
+        settings.default = [ "foot.desktop" ];
+      };
+
       programs.foot = {
         enable = true;
         server.enable = false;
