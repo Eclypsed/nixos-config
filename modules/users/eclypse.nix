@@ -38,12 +38,28 @@ in
       };
     };
 
-  flake.modules.homeManager.${username} = {
-    home = {
-      inherit username;
-      homeDirectory = "/home/${username}";
-    };
+  flake.modules.homeManager.${username} =
+    { lib, ... }:
+    let
+      profiles = "${self}/assets/profiles";
+      matches =
+        builtins.readDir profiles |> builtins.attrNames |> builtins.filter (lib.hasPrefix "${username}.");
+      profilePicture =
+        if builtins.length matches == 1 then
+          builtins.head matches
+        else
+          throw "Expected exactly one ${username}.* file in ${toString profiles}, found: [${toString matches}]";
+    in
+    {
+      home = {
+        inherit username;
+        homeDirectory = "/home/${username}";
 
-    programs.home-manager.enable = true;
-  };
+        file = {
+          ".face".source = "${profiles}/${profilePicture}";
+        };
+      };
+
+      programs.home-manager.enable = true;
+    };
 }
