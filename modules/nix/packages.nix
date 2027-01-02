@@ -34,11 +34,13 @@
         ];
       };
       packages = {
+        ada-language-server = pkgs.callPackage "${self}/packages/ada-language-server.nix" { };
         ccase = pkgs.callPackage "${self}/packages/ccase.nix" { };
         heybrochecklog = pkgs.callPackage "${self}/packages/heybrochecklog.nix" { };
       };
       overlayAttrs = {
         inherit (config.packages)
+          ada-language-server
           ccase
           heybrochecklog
           ;

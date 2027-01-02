@@ -47,6 +47,7 @@
           yamlfmt # Yaml formatter
           tinymist # Typst language server
           typstyle # Typst formatter
+          ada-language-server # Ada, SPARK and GPR language server
         ];
         settings = {
           editor = {
@@ -358,6 +359,10 @@
               formatter = {
                 command = lib.getExe pkgs.typstyle;
               };
+            }
+            {
+              name = "ada";
+              auto-format = true; # Formats through the language server, which has gnatformat built in
             }
           ];
           language-server = {
